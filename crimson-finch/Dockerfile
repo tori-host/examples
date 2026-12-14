@@ -5,7 +5,7 @@
 # run as a numeric non-root user.
 # Pinned by digest, so the base changes only in a commit that passed the tests.
 # Dependabot moves it.
-FROM node:26-alpine@sha256:6bd9ab43c0ec0190ca7b2d193906cb8b7edf6e7f4afa43ddeccd6452710bffb5
+FROM node:26-alpine@sha256:86e5f875d14818ce8131f24a3e8936c20694140045b8f03b645e60534852424e
 # The server needs node and nothing else. npm, npx, corepack and yarn come
 # with the image, never run here, and carry most of its advisories.
 RUN rm -rf /usr/local/lib/node_modules /opt/yarn-* \
