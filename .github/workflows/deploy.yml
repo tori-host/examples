@@ -114,7 +114,7 @@ jobs:
           name: dist-${{ matrix.example.name }}
           path: ${{ matrix.example.name }}/dist
       - run: npm ci --ignore-scripts --no-fund --no-audit
-        working-directory: .github/ci/cli
+        working-directory: .ci/cli
       - run: node .github/scripts/deploy.mjs "$EXAMPLE"
         env:
           EXAMPLE: ${{ matrix.example.name }}
