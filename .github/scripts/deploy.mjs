@@ -7,7 +7,7 @@
 // deploys and roll it back, and nothing else. Nothing from the example's
 // dependencies runs here: a static site with a build arrives built (its
 // dist/ comes from a job without secrets), and a service is built on Tori.
-// What runs is node, this script and the pinned CLI in .github/ci/cli.
+// What runs is node, this script and the pinned CLI in .ci/cli.
 //
 // Writes result.json: { name, ok, deploy, restored } for the job that
 // records it.
@@ -17,7 +17,7 @@ import { join } from 'node:path'
 import { check, example as find } from './live.mjs'
 
 const API = process.env.TORI_API_URL ?? 'https://api.tori.host'
-const CLI = join(process.cwd(), '.github/ci/cli/node_modules/.bin/tori')
+const CLI = join(process.cwd(), '.ci/cli/node_modules/.bin/tori')
 const name = process.argv[2]
 const example = find(name)
 const sha = process.env.GITHUB_SHA ?? execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8' }).trim()
@@ -115,7 +115,13 @@ if (example.kind === 'static') {
   writeFileSync(join(published, 'deployed-commit.txt'), `${sha}\n`)
 }
 
-const deployed = await deployWithRetries(example.release ? ['--release', example.release] : [])
+// The build job's dist/ is named, never left for the CLI to find: since
+// 0.23.8 a deploy with no directory runs npm run build first whenever
+// package.json has that script, and here that would be the example's own
+// code next to the token, without its dependencies.
+const args = published === join(name, 'dist') ? ['dist'] : []
+if (example.release) args.push('--release', example.release)
+const deployed = await deployWithRetries(args)
 if (!deployed) await settled()
 const after = await live()
 result.deploy = after

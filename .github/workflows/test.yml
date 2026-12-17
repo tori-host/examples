@@ -72,7 +72,7 @@ jobs:
         with: { node-version: 22 }
       - name: Postgres with TLS
         run: |
-          docker build -q -t ci-postgres .github/ci/postgres
+          docker build -q -t ci-postgres .ci/postgres
           docker run -d --name pg -p 127.0.0.1:5432:5432 -e POSTGRES_PASSWORD=ci-throwaway ci-postgres \
             -c ssl=on -c ssl_cert_file=/etc/ssl/certs/ssl-cert-snakeoil.pem -c ssl_key_file=/etc/ssl/private/ssl-cert-snakeoil.key
           # Over TCP: while the image initialises, its temporary server

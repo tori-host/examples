@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        dir: [misty-heron, mossy-starling, sunny-tern, saffron-wren, drift-albatross, .github/ci/cli]
+        dir: [misty-heron, mossy-starling, sunny-tern, saffron-wren, drift-albatross, .ci/cli]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
@@ -39,7 +39,7 @@ jobs:
         with: { python-version: "3.13" }
       - run: |
           python -m venv /tmp/audit
-          /tmp/audit/bin/pip install --quiet --disable-pip-version-check -r .github/ci/audit/requirements.txt
+          /tmp/audit/bin/pip install --quiet --disable-pip-version-check -r .ci/audit/requirements.txt
           /tmp/audit/bin/pip-audit --progress-spinner off --require-hashes --disable-pip -r amber-ibis/requirements.txt
 
   image:
@@ -47,7 +47,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with: { persist-credentials: false }
-      - run: docker build -q -t crimson-finch:ci crimson-finch && docker build -q -t ci-trivy .github/ci/trivy
+      - run: docker build -q -t crimson-finch:ci crimson-finch && docker build -q -t ci-trivy .ci/trivy
       # HIGH and CRITICAL with a fix: one without a fix is nothing anybody
       # here can act on.
       - run: |

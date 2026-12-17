@@ -1,29 +1,34 @@
 # Every dependency of every example, the base image, the actions, and the
-# tools the workflows run (.github/ci). A pull request from Dependabot merges
+# tools the workflows run (.ci). A pull request from Dependabot merges
 # itself once the tests pass (auto-merge.yml), and the deploy workflow puts it
 # live and checks it. Security updates come as soon as an advisory is out;
 # everything else waits three days, so a release that is pulled for being
 # broken or malicious is gone before it gets here. Major versions come in a
 # pull request of their own, so one that breaks the tests holds back only
 # itself.
+#
+# The tools' pins live in .ci, not under .github: GitHub refuses a Dependabot
+# commit that touches .github outside the actions' own updates ("The request
+# contains invalid or unauthorized changes"), and the grouped npm update that
+# carried the CLI pin failed whole, every example's bumps with it.
 version: 2
 updates:
   - package-ecosystem: npm
-    directories: [/misty-heron, /mossy-starling, /sunny-tern, /saffron-wren, /drift-albatross, /.github/ci/cli]
+    directories: [/misty-heron, /mossy-starling, /sunny-tern, /saffron-wren, /drift-albatross, /.ci/cli]
     schedule: { interval: weekly, day: monday, time: "05:00", timezone: Europe/Prague }
     cooldown: { default-days: 3 }
     groups:
       npm-major: { update-types: [major] }
       npm: { update-types: [minor, patch] }
   - package-ecosystem: pip
-    directories: [/amber-ibis, /.github/ci/audit]
+    directories: [/amber-ibis, /.ci/audit]
     schedule: { interval: weekly, day: monday, time: "05:00", timezone: Europe/Prague }
     cooldown: { default-days: 3 }
     groups:
       pip-major: { update-types: [major] }
       pip: { update-types: [minor, patch] }
   - package-ecosystem: docker
-    directories: [/crimson-finch, /copper-owl/tests/frankenphp, /.github/ci/postgres, /.github/ci/trivy]
+    directories: [/crimson-finch, /copper-owl/tests/frankenphp, /.ci/postgres, /.ci/trivy]
     schedule: { interval: weekly, day: monday, time: "05:00", timezone: Europe/Prague }
     cooldown: { default-days: 3 }
   - package-ecosystem: github-actions
