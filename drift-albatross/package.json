@@ -13,6 +13,6 @@
   },
   "dependencies": {
     "@astrojs/rss": "^4.0.20",
-    "astro": "^7.5.1"
+    "astro": "^7.5.2"
   }
 }
